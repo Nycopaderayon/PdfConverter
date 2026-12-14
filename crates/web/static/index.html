@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -101,15 +101,18 @@
                 </a>
             </nav>
 
-            <!-- Right Actions: Donate, Theme Toggle, Mobile Menu -->
+            <!-- Right Actions: Donate, Theme Toggle, GitHub, Mobile Menu -->
             <div class="flex items-center space-x-2 sm:space-x-3">
                 <button onclick="openDonateModal()" class="px-3.5 py-1.5 rounded-full border border-rust/30 bg-rust/10 text-rust hover:bg-rust hover:text-white text-xs font-semibold transition-all flex items-center gap-1.5 shadow-sm group">
                     <i class="fa-solid fa-heart text-rust group-hover:text-white transition-colors"></i>
                     <span>Donate</span>
                 </button>
-                <button id="themeToggleBtn" onclick="toggleTheme()" class="w-9 h-9 rounded-full border border-gray-300 dark:border-navy-border bg-white dark:bg-navy-card text-rust flex items-center justify-center shadow-sm hover:scale-105 transition-all focus:outline-none" title="Toggle Theme">
-                    <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
+                <button id="themeToggleBtn" onclick="toggleTheme()" class="w-9 h-9 rounded-full border border-gray-300 dark:border-navy-border bg-white dark:bg-navy-card text-amber-500 dark:text-rust flex items-center justify-center shadow-sm hover:scale-105 transition-all focus:outline-none" title="Toggle Theme">
+                    <i id="themeIcon" class="fa-solid fa-sun text-sm text-amber-500"></i>
                 </button>
+                <a href="https://github.com/Nycopaderayon/PdfConverter" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full border border-gray-300 dark:border-navy-border bg-white dark:bg-navy-card text-gray-800 dark:text-gray-200 hover:border-rust hover:text-rust dark:hover:text-rust flex items-center justify-center shadow-sm hover:scale-105 transition-all focus:outline-none" title="View on GitHub" aria-label="GitHub Repository">
+                    <i class="fa-brands fa-github text-base"></i>
+                </a>
                 <!-- Hamburger Button for Mobile -->
                 <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 rounded-lg border border-gray-300 dark:border-navy-border bg-white dark:bg-navy-card text-gray-700 dark:text-gray-300 flex items-center justify-center hover:border-rust transition-all focus:outline-none" title="Menu">
                     <i id="mobileMenuIcon" class="fa-solid fa-bars text-sm"></i>
@@ -616,10 +619,10 @@
             
             if (html.classList.contains('dark')) {
                 html.classList.remove('dark');
-                icon.className = 'fa-solid fa-sun text-lg text-amber-500';
+                icon.className = 'fa-solid fa-sun text-sm text-amber-500';
             } else {
                 html.classList.add('dark');
-                icon.className = 'fa-solid fa-moon text-lg text-rust';
+                icon.className = 'fa-solid fa-moon text-sm text-rust';
             }
         }
 
