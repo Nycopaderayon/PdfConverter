@@ -8,6 +8,10 @@ if [ "$(id -u)" = "0" ]; then
     fc-cache -f /usr/share/fonts/truetype/custom >/dev/null 2>&1 || true
   fi
 
+  work_dir="${WORK_DIR:-/data}"
+  mkdir -p "$work_dir"
+  chown -R nobody:nogroup "$work_dir" 2>/dev/null || true
+
   if command -v setpriv >/dev/null 2>&1; then
     exec setpriv --reuid=nobody --regid=nogroup --clear-groups "$@"
   fi

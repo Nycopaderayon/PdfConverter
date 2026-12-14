@@ -138,9 +138,97 @@
     <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 flex-grow flex flex-col items-center">
 
         <!-- CENTER USER COUNTER BOX -->
-        <div class="user-counter-box mb-8 px-10 py-3 rounded-md border border-gray-400 dark:border-navy-border bg-white/80 dark:bg-navy-card/90 backdrop-blur-sm text-center flex items-center justify-center space-x-3">
+        <div class="user-counter-box mb-6 px-10 py-3 rounded-md border border-gray-400 dark:border-navy-border bg-white/80 dark:bg-navy-card/90 backdrop-blur-sm text-center flex items-center justify-center space-x-3">
             <span class="text-2xl sm:text-3xl font-hand tracking-wide text-gray-800 dark:text-gray-200">User 's</span>
             <span id="userCount" class="text-3xl sm:text-4xl font-extrabold text-red-500 dark:text-red-500 font-sans animate-pulse">0</span>
+        </div>
+
+        <!-- CONVERT VIA LINK / URL (White Box Feature) -->
+        <div id="url-converter-section" class="w-full max-w-5xl mb-8 p-6 sm:p-7 rounded-2xl border-2 border-rust/50 dark:border-rust/40 bg-white/95 dark:bg-navy-card shadow-2xl backdrop-blur-md relative overflow-hidden transition-all hover:border-rust">
+            <!-- Glowing background accent -->
+            <div class="absolute -right-20 -top-20 w-48 h-48 bg-rust/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-20 -bottom-20 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10">
+                <!-- Section Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-rust/15 text-rust flex items-center justify-center font-bold text-sm">
+                            <i class="fa-solid fa-link"></i>
+                        </span>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                                Convert via Web Link / URL
+                                <span class="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-rust/10 text-rust border border-rust/30">Direct & Cloud</span>
+                            </h2>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                                Provide any file link or cloud URL (Google Drive, Dropbox, web docs) to fetch, convert, and download.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Supported Format Badges -->
+                    <div class="flex items-center gap-1.5 flex-wrap text-[11px] font-mono text-gray-500 dark:text-gray-400">
+                        <span class="px-2 py-0.5 rounded bg-gray-100 dark:bg-navy-inner border border-gray-200 dark:border-navy-border font-medium text-red-500">PDF</span>
+                        <span class="px-2 py-0.5 rounded bg-gray-100 dark:bg-navy-inner border border-gray-200 dark:border-navy-border font-medium text-blue-500">Word</span>
+                        <span class="px-2 py-0.5 rounded bg-gray-100 dark:bg-navy-inner border border-gray-200 dark:border-navy-border font-medium text-emerald-500">WPS</span>
+                        <span class="px-2 py-0.5 rounded bg-gray-100 dark:bg-navy-inner border border-gray-200 dark:border-navy-border font-medium text-amber-500">PPT</span>
+                        <span class="px-2 py-0.5 rounded bg-gray-100 dark:bg-navy-inner border border-gray-200 dark:border-navy-border font-medium text-green-600">Sheets</span>
+                        <span class="px-2 py-0.5 rounded bg-gray-100 dark:bg-navy-inner border border-gray-200 dark:border-navy-border font-medium text-purple-500">HTML</span>
+                    </div>
+                </div>
+
+                <!-- Input & Controls Form -->
+                <div class="flex flex-col md:flex-row gap-3">
+                    <!-- URL Input with Link Icon -->
+                    <div class="relative flex-grow">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400 dark:text-gray-500">
+                            <i class="fa-solid fa-globe text-sm"></i>
+                        </div>
+                        <input type="url" id="urlInput" placeholder="Paste link here... (e.g. Google Drive, OneDrive, web articles, SlideShare, or direct PDF, Word, PPT, WPS, HTML link)" class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 dark:border-navy-border bg-gray-50/60 dark:bg-navy-inner text-gray-800 dark:text-gray-100 placeholder-gray-400 text-xs sm:text-sm font-mono focus:outline-none focus:border-rust focus:ring-1 focus:ring-rust transition-all">
+                    </div>
+
+                    <!-- Target Format Dropdown -->
+                    <div class="w-full md:w-56 flex-shrink-0">
+                        <select id="urlTargetSelect" class="w-full py-3 px-3.5 rounded-xl border border-gray-300 dark:border-navy-border bg-gray-50/60 dark:bg-navy-inner text-gray-800 dark:text-gray-100 text-xs sm:text-sm font-medium focus:outline-none focus:border-rust transition-all cursor-pointer">
+                            <option value="auto">⚡ Auto Detect (PDF ↔ Docs)</option>
+                            <option value="pdf">📄 Convert to PDF (.pdf)</option>
+                            <option value="docx">📝 Convert to Word (.docx)</option>
+                            <option value="pptx">📊 Convert to PowerPoint (.pptx)</option>
+                            <option value="xlsx">📈 Convert to Excel (.xlsx)</option>
+                        </select>
+                    </div>
+
+                    <!-- Action Convert Button -->
+                    <button id="urlConvertBtn" onclick="processUrlConvert()" class="w-full md:w-auto px-6 py-3 rounded-xl bg-rust hover:bg-orange-600 active:scale-95 text-white font-semibold text-xs sm:text-sm transition-all shadow-md hover:shadow-rust/25 flex items-center justify-center gap-2 group whitespace-nowrap cursor-pointer">
+                        <i class="fa-solid fa-arrows-rotate group-hover:rotate-180 transition-transform duration-500"></i>
+                        <span id="urlConvertBtnText">Fetch & Convert →</span>
+                    </button>
+                </div>
+
+                <!-- URL Progress / Result Box (hidden initially) -->
+                <div id="urlStatusBox" class="hidden mt-4 p-4 rounded-xl border border-gray-200 dark:border-navy-border bg-gray-50/80 dark:bg-navy-inner/80 text-xs">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span id="urlStatusIcon" class="w-7 h-7 rounded-full bg-rust/20 text-rust flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-spinner fa-spin"></i>
+                            </span>
+                            <div>
+                                <p id="urlStatusText" class="font-medium text-gray-800 dark:text-gray-200">Fetching document from URL...</p>
+                                <p id="urlStatusDetails" class="text-[11px] text-gray-500 dark:text-gray-400 font-mono mt-0.5"></p>
+                            </div>
+                        </div>
+
+                        <!-- 1-Click Download Button -->
+                        <div id="urlDownloadArea" class="hidden w-full sm:w-auto">
+                            <a id="urlDownloadLink" href="#" download class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-all animate-bounce">
+                                <i class="fa-solid fa-download"></i>
+                                <span id="urlDownloadText">Download Converted File</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- 2x2 MODULAR GRID (ONE-BY-ONE BOX PER MODULE) -->
@@ -731,6 +819,133 @@
             }
         }
 
+        // Real URL / Web Link conversion process
+        async function processUrlConvert() {
+            const input = document.getElementById('urlInput');
+            const targetSelect = document.getElementById('urlTargetSelect');
+            const btn = document.getElementById('urlConvertBtn');
+            const btnText = document.getElementById('urlConvertBtnText');
+            const statusBox = document.getElementById('urlStatusBox');
+            const statusIcon = document.getElementById('urlStatusIcon');
+            const statusText = document.getElementById('urlStatusText');
+            const statusDetails = document.getElementById('urlStatusDetails');
+            const downloadArea = document.getElementById('urlDownloadArea');
+            const downloadLink = document.getElementById('urlDownloadLink');
+
+            const url = input.value.trim();
+            if (!url) {
+                showToast('Please paste a document link / URL first!');
+                input.focus();
+                return;
+            }
+
+            if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                showToast('URL must start with http:// or https://');
+                input.focus();
+                return;
+            }
+
+            // Reset and show progress box
+            statusBox.classList.remove('hidden');
+            downloadArea.classList.add('hidden');
+            btn.disabled = true;
+            btnText.innerText = 'Fetching...';
+            statusIcon.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-rust"></i>';
+            statusText.innerText = 'Fetching document from link...';
+            statusDetails.innerText = url.length > 60 ? url.substring(0, 57) + '...' : url;
+            showToast('Starting link fetch & conversion...');
+
+            try {
+                const payload = {
+                    url: url,
+                    target: targetSelect.value,
+                    uid: getOrCreateUserId()
+                };
+
+                const res = await fetch("/api/jobs/url", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json().catch(() => ({}));
+                fetchUserStats();
+
+                if (!res.ok) {
+                    throw new Error(data.error || `Failed to fetch/convert URL (${res.status})`);
+                }
+
+                const jobId = data.id;
+                statusText.innerText = 'Converting document with Rust engine...';
+                showToast('File downloaded! Processing conversion...');
+
+                // Poll for completion
+                let attempts = 0;
+                const pollInterval = setInterval(async () => {
+                    attempts++;
+                    try {
+                        const sRes = await fetch(`/api/jobs/${jobId}`);
+                        if (!sRes.ok) throw new Error("Status check failed");
+                        const job = await sRes.json();
+
+                        if (job.status === "done") {
+                            clearInterval(pollInterval);
+                            btn.disabled = false;
+                            btnText.innerText = 'Fetch & Convert →';
+                            statusIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>';
+                            statusText.innerText = `Ready! Converted: ${job.output_name}`;
+                            statusDetails.innerText = `Original: ${job.input_name}`;
+                            showToast('Conversion complete! File ready for download.');
+
+                            const downloadUrl = `/api/jobs/${jobId}/download`;
+                            downloadLink.href = downloadUrl;
+                            downloadLink.download = job.output_name;
+                            downloadLink.setAttribute('download', job.output_name);
+                            document.getElementById('urlDownloadText').innerText = `Download ${job.output_name}`;
+                            downloadArea.classList.remove('hidden');
+
+                            // Auto trigger download
+                            const autoA = document.createElement('a');
+                            autoA.href = downloadUrl;
+                            autoA.download = job.output_name;
+                            document.body.appendChild(autoA);
+                            autoA.click();
+                            autoA.remove();
+                        } else if (job.status === "failed") {
+                            clearInterval(pollInterval);
+                            btn.disabled = false;
+                            btnText.innerText = 'Fetch & Convert →';
+                            statusIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-red-500 text-base"></i>';
+                            statusText.innerText = 'Conversion failed';
+                            statusDetails.innerText = job.error || 'The remote file could not be converted.';
+                            showToast(`Error: ${job.error || 'Conversion failed'}`);
+                        } else if (attempts > 120) {
+                            clearInterval(pollInterval);
+                            btn.disabled = false;
+                            btnText.innerText = 'Fetch & Convert →';
+                            statusIcon.innerHTML = '<i class="fa-solid fa-clock text-amber-500 text-base"></i>';
+                            statusText.innerText = 'Conversion timed out.';
+                            showToast('Conversion timed out.');
+                        }
+                    } catch (err) {
+                        clearInterval(pollInterval);
+                        btn.disabled = false;
+                        btnText.innerText = 'Fetch & Convert →';
+                        statusIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-red-500 text-base"></i>';
+                        statusText.innerText = 'Connection error checking job.';
+                    }
+                }, 800);
+
+            } catch (err) {
+                btn.disabled = false;
+                btnText.innerText = 'Fetch & Convert →';
+                statusIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-red-500 text-base"></i>';
+                statusText.innerText = 'Failed to fetch or convert link.';
+                statusDetails.innerText = err.message;
+                showToast(err.message);
+            }
+        }
+
         // Real GCash & Maya Donation Handlers
         const DONATION_CONFIG = {
             gcash: {
@@ -845,26 +1060,48 @@
             return uid;
         }
 
+        function updateUserCounter(users) {
+            if (typeof users === 'number') {
+                const counter = document.getElementById('userCount');
+                if (counter) {
+                    counter.innerText = users > 0 ? `${users}+` : '0';
+                }
+            }
+        }
+
+        async function pingUserStats() {
+            try {
+                const res = await fetch('/api/stats/ping', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ uid: getOrCreateUserId() })
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data) updateUserCounter(data.users);
+                    return;
+                }
+            } catch (e) {
+                console.warn('Could not register user visit:', e);
+            }
+            fetchUserStats();
+        }
+
         async function fetchUserStats() {
             try {
                 const res = await fetch('/api/stats');
                 if (res.ok) {
                     const data = await res.json();
-                    if (data && typeof data.users === 'number') {
-                        const counter = document.getElementById('userCount');
-                        if (counter) {
-                            counter.innerText = data.users > 0 ? `${data.users}+` : '0';
-                        }
-                    }
+                    if (data) updateUserCounter(data.users);
                 }
             } catch (e) {
                 console.warn('Could not sync user stats:', e);
             }
         }
 
-        // Fetch live server count on load & regularly poll
-        fetchUserStats();
-        setInterval(fetchUserStats, 5000);
+        // Register visitor & fetch live server count on load, then poll periodically
+        pingUserStats();
+        setInterval(fetchUserStats, 15000);
     </script>
 </body>
 </html>

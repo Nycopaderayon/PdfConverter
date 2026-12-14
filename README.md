@@ -89,6 +89,11 @@ cargo run -p pdfword-web
 | `SOFFICE_PATH` | auto-detect | LibreOffice executable |
 | `PDFIUM_PATH` | auto-detect | Directory containing `pdfium.dll` / `libpdfium.so` (also checks `vendor/pdfium`) |
 | `EXACT_LOOK_DPI` | `200` | Rendering resolution for the PDF → Word “Exact look” mode (72–600) |
+| `STATS_FILE` | `$WORK_DIR/stats.json` | Path to local JSON file storing user & conversion counts |
+| `BASE_USER_COUNT` | `0` | Baseline user count added to tracked unique users (useful to preserve historical counts) |
+| `UPSTASH_REDIS_REST_URL` | unset | Optional Upstash Redis REST URL for persistent user counts across ephemeral container restarts (e.g., Render free tier) |
+| `UPSTASH_REDIS_REST_TOKEN` | unset | Upstash Redis REST bearer token (used with `UPSTASH_REDIS_REST_URL`) |
+| `STATS_REDIS_PREFIX` | `pdfword` | Redis key prefix when Upstash persistence is enabled |
 
 ## HTTP API
 

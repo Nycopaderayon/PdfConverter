@@ -178,6 +178,36 @@ fn run_soffice(
     }
 }
 
+/// Converts any supported document (Word, WPS, PowerPoint, Excel, etc.) to PDF
+/// with LibreOffice and returns the path of the generated file (inside `out_dir`).
+pub fn any_to_pdf(
+    input: &Path,
+    out_dir: &Path,
+    soffice: Option<&Path>,
+    timeout: Duration,
+) -> Result<PathBuf, ConversionError> {
+    run_soffice(input, out_dir, soffice, timeout, PDF_EXPORT_FILTER, "pdf")
+}
+
+/// Converts a document to any LibreOffice-supported target format (e.g. "docx", "pptx", "xlsx")
+/// and returns the path of the generated file (inside `out_dir`).
+pub fn any_to_format(
+    input: &Path,
+    out_dir: &Path,
+    soffice: Option<&Path>,
+    timeout: Duration,
+    target_format: &str,
+) -> Result<PathBuf, ConversionError> {
+    run_soffice(
+        input,
+        out_dir,
+        soffice,
+        timeout,
+        target_format,
+        target_format,
+    )
+}
+
 /// Converts a Word document to PDF with LibreOffice and returns the path of
 /// the generated file (inside `out_dir`). Used fonts are embedded in the PDF.
 pub fn docx_to_pdf(
